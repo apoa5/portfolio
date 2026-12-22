@@ -155,29 +155,50 @@ nav a[aria-current] {
 }
 
 .theme-toggle {
-  width:44px;
-  height:44px;
-  border:1px solid var(--border);
-  border-radius:8px;
-  background:transparent;
-  color:var(--text);
-  cursor:pointer;
-  display:grid;
-  place-items:center
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface);
+  color: #ffca79;
+  cursor: pointer;
+}
+
+[data-theme=light] .theme-toggle {
+  color: #494486;
 }
 
 .theme-toggle:hover {
-  background:var(--surface-hover);
-  border-color:var(--border-hover)
+  background: var(--surface-hover);
+  border-color: currentColor;
 }
 
 .theme-toggle svg {
-  width:19px;
-  height:19px
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  pointer-events: none;
+  transition: opacity 140ms ease, transform 280ms cubic-bezier(.2,.8,.2,1);
 }
 
+.theme-toggle .moon-icon {
+  opacity: 0;
+  transform: rotate(-36deg) scale(.55);
+}
 
+[data-theme=light] .theme-toggle .sun-icon {
+  opacity: 0;
+  transform: rotate(36deg) scale(.55);
+}
 
+[data-theme=light] .theme-toggle .moon-icon {
+  opacity: 1;
+  transform: none;
+}
 
 .hero {
   padding-block:100px 64px
@@ -298,6 +319,11 @@ h1 span {
   font-weight:500;
   border-radius:8px;
   border:1px solid var(--border)
+}
+
+.hero :where(.button:not(.primary), .social-icon) {
+  --border: color-mix(in srgb, var(--text) 52%, var(--bg));
+  --border-hover: var(--secondary);
 }
 
 .button.primary {
@@ -849,31 +875,6 @@ body,
 .theme-toggle,
 .tag {
   transition: background-color 300ms ease, color 300ms ease, border-color 300ms ease;
-}
-.theme-toggle {
-  position: relative;
-}
-.theme-toggle .sun-icon,
-.theme-toggle .moon-icon {
-  position: absolute;
-  pointer-events: none;
-  transition: opacity 300ms ease, transform 300ms ease;
-}
-.theme-toggle .sun-icon {
-  opacity: 1;
-  transform: rotate(0deg);
-}
-.theme-toggle .moon-icon {
-  opacity: 0;
-  transform: rotate(-180deg);
-}
-[data-theme=light] .theme-toggle .sun-icon {
-  opacity: 0;
-  transform: rotate(180deg);
-}
-[data-theme=light] .theme-toggle .moon-icon {
-  opacity: 1;
-  transform: rotate(0deg);
 }
 
 /* Keep the full map panel and chess banner visible without cropping. */
@@ -1486,7 +1487,7 @@ html:has(.project-dialog[open]) {
   z-index: -2;
   pointer-events: none;
   background:
-    radial-gradient(ellipse at 63% 28%, var(--horizon), transparent 40%),
+    radial-gradient(ellipse at 63% 28%, var(--horizon), transparent var(--glow-end, 40%)),
     linear-gradient(155deg, var(--bg) 11%, var(--dusk) 74%);
 }
 .hero::before, .hero::after {
@@ -1540,11 +1541,23 @@ body { overflow-x: clip }
 }
 [data-theme=light] .gallery-page::before { opacity: .62 }
 .gallery-page :is(.gallery-back,.social-icon) { background: var(--surface) }
+@media (min-width: 701px) {
+  [data-theme=light] .hero {
+    --horizon: rgb(255 207 170 / 52%);
+    --glow-end: 34%;
+    --dusk: #f8f1eb;
+  }
+}
 @media (max-width: 1024px) {
   .hero .orbit-art { right: 30%; width: 36% }
 }
 @media (max-width: 700px) {
   .hero { --header-height: 121px; padding-top: clamp(130px,33vw,168px) }
+  [data-theme=light] .hero {
+    --dusk: #f7f4f1;
+    --horizon: rgb(255 202 166 / 38%);
+    --glow-end: 28%;
+  }
   .hero .orbit-art { width: min(80%,330px); right: 0; top: 0 }
   .gallery-main { padding-top: 36px }
 }
