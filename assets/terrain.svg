@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 360" preserveAspectRatio="none">
+  <path fill-opacity=".28" d="M0 149Q110 128 200 156T425 185C560 175 689 62 835 95S1001 125 1110 94 1327 31 1440 39V360H0Z"/>
+  <path fill-opacity=".46" d="M0 102C168 88 282 241 561 205S800 111 979 151 1302 154 1440 78V360H0Z"/>
+  <path fill-opacity=".65" d="M0 203Q142 149 320 220C472 267 616 223 759 206S905 241 1074 192 1336 80 1440 122V360H0Z"/>
+  <path d="M0 223C228 189 232 293 474 259S733 179 913 230 1256 260 1440 167V360H0Z"/>
+  <defs>
+    <path id="contour" d="M0 203Q142 149 320 220C472 267 616 223 759 206S905 241 1074 192 1336 80 1440 122"/>
+    <clipPath id="land">
+      <path d="M0 203Q142 149 320 220C472 267 616 223 759 206S905 241 1074 192 1336 80 1440 122V360H0Z"/>
+    </clipPath>
+  </defs>
+  <g fill="none" stroke="#e59a80" stroke-opacity=".48" stroke-width="1.4" clip-path="url(#land)">
+    <use href="#contour" y="1"/><use href="#contour" y="10"/>
+    <use href="#contour" y="23"/><use href="#contour" y="41"/>
+    <use href="#contour" y="65"/><use href="#contour" y="98"/>
+    <use href="#contour" y="143"/><use href="#contour" y="204"/>
+    <path d="M0 140L-320 360M60 140L-240 360M120 140L-145 360M180 140L-60 360M240 140L27 360M300 140L113 360M360 140L200 360M420 140L287 360M480 140L373 360M540 140L460 360M600 140L547 360M660 140L633 360M720 140V360M780 140L807 360M840 140L893 360M900 140L980 360M960 140L1067 360M1020 140L1153 360M1080 140L1240 360M1110 110L1327 360M1140 80L1413 360M1200 80L1520 360M1260 80L1620 360M1320 80L1720 360M1380 80L1820 360"/>
+  </g>
+</svg>

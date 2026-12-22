@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" fill="none">
+  <defs>
+    <pattern id="dots" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="16" cy="16" r="1" fill="#ad869f" opacity=".42"/>
+    </pattern>
+    <linearGradient id="ink" x2="1" y2="0">
+      <stop stop-color="#a58bc5"/>
+      <stop offset=".32" stop-color="#f19c69"/>
+      <stop offset=".75" stop-color="#d37569"/>
+      <stop offset="1" stop-color="#a58bc5"/>
+    </linearGradient>
+    <!-- Matching endpoints and tangents keep the strands continuous across tiles. -->
+    <g id="ribbon" stroke="url(#ink)" stroke-width="1.2">
+      <path d="M0 124C175 124 201 26 355 26S581 208 742 208S825 124 960 124"/>
+      <path d="M0 139C175 139 201 42 355 42S581 202 742 202S825 139 960 139"/>
+      <path d="M0 154C175 154 201 58 355 58S581 196 742 196S825 154 960 154"/>
+      <path d="M0 169C175 169 201 74 355 74S581 190 742 190S825 169 960 169"/>
+      <path stroke="#cf8788" d="M0 184C175 184 201 90 355 90S581 184 742 184S825 184 960 184"/>
+      <path d="M0 199C175 199 201 106 355 106S581 178 742 178S825 199 960 199"/>
+      <path d="M0 214C175 214 201 122 355 122S581 172 742 172S825 214 960 214"/>
+      <path d="M0 229C175 229 201 138 355 138S581 166 742 166S825 229 960 229"/>
+      <path d="M0 244C175 244 201 154 355 154S581 160 742 160S825 244 960 244"/>
+    </g>
+    <g id="contacts" stroke="#e49361" stroke-width="1.5">
+      <circle cx="355" cy="26" r="5"/>
+      <circle cx="355" cy="26" r="2" fill="#f9b367"/>
+      <circle cx="742" cy="208" r="3" fill="#f9b367"/>
+      <path d="M97 52h14m-7-7v14M553 248h10m-5-5v10"/>
+      <path d="M355 154v34l25 25h49" opacity=".6"/>
+      <circle cx="433" cy="213" r="4"/>
+    </g>
+  </defs>
+  <rect width="960" height="640" fill="url(#dots)"/>
+  <g opacity=".38">
+    <use href="#ribbon"/>
+    <use href="#ribbon" transform="translate(960 626) rotate(180)"/>
+  </g>
+  <use href="#contacts"/>
+  <use href="#contacts" transform="translate(960 626) rotate(180)"/>
+</svg>

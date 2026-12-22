@@ -105,8 +105,13 @@ button,a {
   position:sticky;
   top:0;
   z-index:20;
-  background:var(--bg);
-  border-bottom:1px solid var(--border)
+  background:transparent;
+  border-bottom:1px solid transparent
+}
+
+.site-header.is-scrolled {
+  background-color: var(--bg);
+  background-color: color-mix(in srgb, var(--bg) 92%, transparent);
 }
 
 .nav-shell {
@@ -1455,4 +1460,94 @@ html:has(.project-dialog[open]) {
 
 .project-dialog-content .project + .project {
   margin-top: clamp(16px, 3vw, 28px);
+}
+
+/* Orbital sunset artwork. Separate masks let the paper and ink follow the site theme. */
+:root {
+  --dusk: #242134;
+  --horizon: #593645;
+  --ridge-opacity: .55;
+  --trace-filter: invert(90%) sepia(24%) saturate(760%) hue-rotate(320deg);
+}
+[data-theme=light] {
+  --dusk: #f8eadd;
+  --horizon: #ffcfaa;
+  --ridge-opacity: .11;
+  --trace-filter: none;
+}
+.hero, .gallery-page {
+  position: relative;
+  isolation: isolate;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--header-height, 81px)) 0 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 63% 28%, var(--horizon), transparent 40%),
+    linear-gradient(155deg, var(--bg) 11%, var(--dusk) 74%);
+}
+.hero::before, .hero::after {
+  width: 100vw;
+  left: 50%;
+  transform: translateX(-50%);
+  mask-image: linear-gradient(black 65%, transparent 100%);
+}
+body { overflow-x: clip }
+.hero::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  height: 54%;
+  z-index: -1;
+  pointer-events: none;
+  background: url("assets/terrain.svg") center / 100% 100% no-repeat;
+  opacity: var(--ridge-opacity);
+  mask-image: linear-gradient(black 25%,transparent);
+}
+.orbit-art {
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  width: min(35%, 380px);
+  right: 25%;
+  top: 2%;
+  aspect-ratio: 500/240;
+  background: url("assets/globe.svg") center / contain no-repeat;
+}
+.orbit-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("assets/circuit.svg") center / contain no-repeat;
+  filter: var(--trace-filter);
+}
+/* Gallery artwork repeats with the document, including the space between photos. */
+.gallery-page {
+  min-height: 100vh;
+  background-image: linear-gradient(120deg, var(--bg), var(--dusk) 50%, var(--bg));
+}
+.gallery-page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url("assets/gallery-weave.svg") center top / clamp(560px, 75vw, 1040px) auto repeat;
+  opacity: .48;
+}
+[data-theme=light] .gallery-page::before { opacity: .62 }
+.gallery-page :is(.gallery-back,.social-icon) { background: var(--surface) }
+@media (max-width: 1024px) {
+  .hero .orbit-art { right: 30%; width: 36% }
+}
+@media (max-width: 700px) {
+  .hero { --header-height: 121px; padding-top: clamp(130px,33vw,168px) }
+  .hero .orbit-art { width: min(80%,330px); right: 0; top: 0 }
+  .gallery-main { padding-top: 36px }
+}
+@media (forced-colors:active) {
+  .orbit-art, .hero::before, .hero::after, .gallery-page::before { display:none }
 }

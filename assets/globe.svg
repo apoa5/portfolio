@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 240">
+  <defs>
+    <linearGradient id="sun" x2=".18" y2="1">
+      <stop stop-color="#ffca65"/>
+      <stop offset=".58" stop-color="#ff853d"/>
+      <stop offset="1" stop-color="#e35348"/>
+    </linearGradient>
+    <path id="orbit" d="M-147 0a147 30 0 0 0 294 0"/>
+  </defs>
+  <g transform="translate(336 116) rotate(-21)">
+    <use href="#orbit" transform="rotate(180)" fill="none" stroke="#e68d66" stroke-width="2"/>
+    <circle r="86" fill="url(#sun)"/>
+    <g fill="none" stroke="#642b37" stroke-opacity=".61" stroke-width="1.45">
+      <ellipse rx="74" ry="86"/>
+      <ellipse rx="44" ry="86"/>
+      <path d="M0-86V86M-86 0Q0 26 86 0M-81-29Q0-6 81-29M-66-55Q0-38 66-55M-43-74Q0-66 43-74M-81 29Q0 54 81 29M-66 55Q0 74 66 55M-43 74Q0 84 43 74"/>
+    </g>
+    <g fill="#352133">
+      <circle cy="-17.5" r="4"/>
+      <circle cx="-44" cy="9.6" r="4"/>
+      <circle cx="39" cy="38.6" r="4"/>
+    </g>
+    <g fill="none">
+      <use href="#orbit" stroke="#4c2b40" stroke-width="5"/>
+      <use href="#orbit" stroke="#ffda8c" stroke-width="2.5"/>
+    </g>
+    <circle cx="112" cy="19.4" r="7" fill="#ffbd5e" stroke="#45253c" stroke-width="2"/>
+    <circle cx="-123" cy="-16.5" r="4" fill="#f5965e"/>
+  </g>
+  <g fill="#f29c66">
+    <path d="M441 143v16m-8-8h16M228 33v12m-6-6h12" stroke="#f29c66" stroke-width="2"/>
+    <circle cx="260" cy="193" r="2.6"/><circle cx="422" cy="27" r="2"/>
+    <circle cx="464" cy="127" r="2.4"/><circle cx="411" cy="184" r="1.8"/>
+  </g>
+</svg>
