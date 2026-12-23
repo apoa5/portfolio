@@ -169,7 +169,11 @@ nav a[aria-current] {
 }
 
 [data-theme=light] .theme-toggle {
-  color: #494486;
+  color: var(--text);
+}
+
+[data-theme=light] .theme-toggle:hover {
+  color: var(--accent);
 }
 
 .theme-toggle:hover {
@@ -853,6 +857,8 @@ h1 {
   border-radius: 8px;
   color: var(--secondary);
 }
+.hero .button:not(.primary):hover,
+.contact .button[href*="linkedin.com"]:hover,
 .social-links .social-icon:hover,
 .footer-links .social-icon:hover {
   background: var(--accent-soft);
@@ -1463,104 +1469,42 @@ html:has(.project-dialog[open]) {
   margin-top: clamp(16px, 3vw, 28px);
 }
 
-/* Orbital sunset artwork. Separate masks let the paper and ink follow the site theme. */
-:root {
-  --dusk: #242134;
-  --horizon: #593645;
-  --ridge-opacity: .55;
-  --trace-filter: invert(90%) sepia(24%) saturate(760%) hue-rotate(320deg);
-}
-[data-theme=light] {
-  --dusk: #f8eadd;
-  --horizon: #ffcfaa;
-  --ridge-opacity: .11;
-  --trace-filter: none;
-}
+/* Faint hills beneath the hero and behind the Gallery. */
 .hero, .gallery-page {
   position: relative;
   isolation: isolate;
 }
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: calc(-1 * var(--header-height, 81px)) 0 0;
-  z-index: -2;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse at 63% 28%, var(--horizon), transparent var(--glow-end, 40%)),
-    linear-gradient(155deg, var(--bg) 11%, var(--dusk) 74%);
-}
-.hero::before, .hero::after {
-  width: 100vw;
-  left: 50%;
-  transform: translateX(-50%);
-  mask-image: linear-gradient(black 65%, transparent 100%);
-}
 body { overflow-x: clip }
-.hero::after {
+.hero::after, .gallery-page::before {
   content: "";
   position: absolute;
   bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100vw;
   height: 54%;
   z-index: -1;
   pointer-events: none;
   background: url("assets/terrain.svg") center / 100% 100% no-repeat;
-  opacity: var(--ridge-opacity);
-  mask-image: linear-gradient(black 25%,transparent);
+  filter: invert(1);
+  opacity: .1;
+  mask-image: linear-gradient(black 25%, transparent);
 }
-.orbit-art {
-  position: absolute;
-  pointer-events: none;
-  z-index: -1;
-  width: min(35%, 380px);
-  right: 25%;
-  top: 2%;
-  aspect-ratio: 500/240;
-  background: url("assets/globe.svg") center / contain no-repeat;
+[data-theme=light] .hero::after, [data-theme=light] .gallery-page::before {
+  filter: none;
+  opacity: .11;
 }
-.orbit-art::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: url("assets/circuit.svg") center / contain no-repeat;
-  filter: var(--trace-filter);
-}
-/* Gallery artwork repeats with the document, including the space between photos. */
-.gallery-page {
-  min-height: 100vh;
-  background-image: linear-gradient(120deg, var(--bg), var(--dusk) 50%, var(--bg));
-}
+.gallery-page { min-height: 100vh }
 .gallery-page::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background: url("assets/gallery-weave.svg") center top / clamp(560px, 75vw, 1040px) auto repeat;
-  opacity: .48;
+  position: fixed;
+  inset: auto 0 0;
+  width: auto;
+  transform: none;
 }
-[data-theme=light] .gallery-page::before { opacity: .62 }
 .gallery-page :is(.gallery-back,.social-icon) { background: var(--surface) }
-@media (min-width: 701px) {
-  [data-theme=light] .hero {
-    --horizon: rgb(255 207 170 / 52%);
-    --glow-end: 34%;
-    --dusk: #f8f1eb;
-  }
-}
-@media (max-width: 1024px) {
-  .hero .orbit-art { right: 30%; width: 36% }
-}
 @media (max-width: 700px) {
-  .hero { --header-height: 121px; padding-top: clamp(130px,33vw,168px) }
-  [data-theme=light] .hero {
-    --dusk: #f7f4f1;
-    --horizon: rgb(255 202 166 / 38%);
-    --glow-end: 28%;
-  }
-  .hero .orbit-art { width: min(80%,330px); right: 0; top: 0 }
   .gallery-main { padding-top: 36px }
 }
 @media (forced-colors:active) {
-  .orbit-art, .hero::before, .hero::after, .gallery-page::before { display:none }
+  .hero::after, .gallery-page::before { display:none }
 }

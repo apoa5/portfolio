@@ -6,13 +6,6 @@ function updateHeader() {
 updateHeader();
 window.addEventListener('scroll', updateHeader, { passive: true });
 
-const hero = document.querySelector('.hero');
-if (hero && 'ResizeObserver' in window) {
-  new ResizeObserver(() => {
-    hero.style.setProperty('--header-height', siteHeader.offsetHeight + 'px');
-  }).observe(siteHeader);
-}
-
 const themeToggle = document.getElementById('themeToggle');
 function updateThemeButton() {
   const isLight = root.dataset.theme === 'light';
