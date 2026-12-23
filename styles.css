@@ -1163,11 +1163,31 @@ h2.section-number {
     margin-bottom: 24px;
   }
   .gallery-grid {
-    gap: 12px;
+    grid-auto-rows: 32vw;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .gallery-photo {
+    min-height: 0;
+  }
+  .gallery-photo .gallery-open,
+  .gallery-photo img {
+    height: 100%;
   }
   .gallery-photo img {
-    aspect-ratio: 1;
     object-fit: cover;
+  }
+
+  /* Stack two short tiles beside a portrait, then finish with a pair. */
+  .gallery-photo:nth-child(10n + 1):nth-last-child(n + 5),
+  .gallery-photo:nth-child(10n + 7):nth-last-child(n + 4),
+  .gallery-photo:nth-child(5n + 1):nth-last-child(3) {
+    grid-row: span 2;
+  }
+  /* Two or four remaining photos form pairs. A lone photo fills the row. */
+  .gallery-photo:nth-child(5n + 1):last-child {
+    grid-column: 1 / -1;
+    grid-row: span 2;
   }
 }
 
